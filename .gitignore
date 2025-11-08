@@ -1,0 +1,12 @@
+# Excluir la carpeta del Entorno Virtual (que contiene todas las librerías)
+Proyecto/
+
+# Excluir archivos de caché
+.cache.sqlite
+
+# Excluir archivos compilados de Python (si aparecen)
+__pycache__/
+*.pyc
+
+# Excluir archivos temporales de Jupyter
+.ipynb_checkpoints/
