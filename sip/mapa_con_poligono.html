@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_79fd2f4987865535437111e97cf8276a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.2/leaflet.draw.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.2/leaflet.draw.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_79fd2f4987865535437111e97cf8276a" ></div>
+        
+    
+            
+            <style>
+                #export {
+                    position: absolute;
+                    top: 5px;
+                    right: 10px;
+                    z-index: 999;
+                    background: white;
+                    color: black;
+                    padding: 6px;
+                    border-radius: 4px;
+                    font-family: 'Helvetica Neue';
+                    cursor: pointer;
+                    font-size: 12px;
+                    text-decoration: none;
+                    top: 90px;
+                }
+            </style>
+            <a href='#' id='export'>Export</a>
+            
+        
+</body>
+<script>
+    
+    
+            var map_79fd2f4987865535437111e97cf8276a = L.map(
+                "map_79fd2f4987865535437111e97cf8276a",
+                {
+                    center: [19.051388888889, -98.217777777778],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4005be189b550e3bb55c3f49ed360115 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4005be189b550e3bb55c3f49ed360115.addTo(map_79fd2f4987865535437111e97cf8276a);
+        
+    
+            var polygon_a8ad0de9f97f1892d1a7e6d3214df849 = L.polygon(
+                [[19.057169, -98.266182], [19.095943, -98.266182], [19.095943, -98.187046], [19.057169, -98.187046]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_79fd2f4987865535437111e97cf8276a);
+        
+    
+        var popup_7894476aa653ece93b293da9883d53d1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4bded014377eef7a2b601e36d3dd9533 = $(`<div id="html_4bded014377eef7a2b601e36d3dd9533" style="width: 100.0%; height: 100.0%;">Zona de exclusión</div>`)[0];
+                popup_7894476aa653ece93b293da9883d53d1.setContent(html_4bded014377eef7a2b601e36d3dd9533);
+            
+        
+
+        polygon_a8ad0de9f97f1892d1a7e6d3214df849.bindPopup(popup_7894476aa653ece93b293da9883d53d1)
+        ;
+
+        
+    
+    
+            var marker_2b0efa9115238e5ef9167fce17bbe439 = L.marker(
+                [19.0511741, -98.1918538],
+                {
+}
+            ).addTo(map_79fd2f4987865535437111e97cf8276a);
+        
+    
+            var icon_cf9342e198ee74f44b9143a4a97d607d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4c280f6fbf4712d2e6f988caa74699dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5462614144c597aff8ff1eb1f3f2344 = $(`<div id="html_b5462614144c597aff8ff1eb1f3f2344" style="width: 100.0%; height: 100.0%;">Punto 0</div>`)[0];
+                popup_4c280f6fbf4712d2e6f988caa74699dd.setContent(html_b5462614144c597aff8ff1eb1f3f2344);
+            
+        
+
+        marker_2b0efa9115238e5ef9167fce17bbe439.bindPopup(popup_4c280f6fbf4712d2e6f988caa74699dd)
+        ;
+
+        
+    
+    
+                marker_2b0efa9115238e5ef9167fce17bbe439.setIcon(icon_cf9342e198ee74f44b9143a4a97d607d);
+            
+    
+            var marker_b173dc48b442e8f83a6c7485535d86b7 = L.marker(
+                [19.1007267, -98.2637126],
+                {
+}
+            ).addTo(map_79fd2f4987865535437111e97cf8276a);
+        
+    
+            var icon_ae367af20e8d7b981e8e5adb610b4e2a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c09459aa34c70c09b4ac2c0ffdd9a99 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0790aa68776ab7cfc0e5dbf8a22394e8 = $(`<div id="html_0790aa68776ab7cfc0e5dbf8a22394e8" style="width: 100.0%; height: 100.0%;">Punto 1</div>`)[0];
+                popup_8c09459aa34c70c09b4ac2c0ffdd9a99.setContent(html_0790aa68776ab7cfc0e5dbf8a22394e8);
+            
+        
+
+        marker_b173dc48b442e8f83a6c7485535d86b7.bindPopup(popup_8c09459aa34c70c09b4ac2c0ffdd9a99)
+        ;
+
+        
+    
+    
+                marker_b173dc48b442e8f83a6c7485535d86b7.setIcon(icon_ae367af20e8d7b981e8e5adb610b4e2a);
+            
+    
+            var mouse_position_601271a0baf40d1a1accd60547b7e8a1 = new L.Control.MousePosition(
+                {
+  "position": "topright",
+  "separator": " , ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 6,
+  "prefix": "Lat, Lon:",
+}
+            );
+            mouse_position_601271a0baf40d1a1accd60547b7e8a1.options["latFormatter"] =
+                undefined;
+            mouse_position_601271a0baf40d1a1accd60547b7e8a1.options["lngFormatter"] =
+                undefined;
+            map_79fd2f4987865535437111e97cf8276a.addControl(mouse_position_601271a0baf40d1a1accd60547b7e8a1);
+        
+    
+            var options = {
+              position: "topleft",
+              draw: {},
+              edit: {},
+            }
+                // FeatureGroup is to store editable layers.
+                var drawnItems_draw_control_8f88df3251ca3a1c258273612657152d =
+                    new L.featureGroup().addTo(
+                        map_79fd2f4987865535437111e97cf8276a
+                    );
+
+            options.edit.featureGroup = drawnItems_draw_control_8f88df3251ca3a1c258273612657152d;
+            var draw_control_8f88df3251ca3a1c258273612657152d = new L.Control.Draw(
+                options
+            ).addTo( map_79fd2f4987865535437111e97cf8276a );
+            map_79fd2f4987865535437111e97cf8276a.on(L.Draw.Event.CREATED, function(e) {
+                var layer = e.layer,
+                    type = e.layerType;
+                var coords = JSON.stringify(layer.toGeoJSON());
+                layer.on('click', function() {
+                    alert(coords);
+                    console.log(coords);
+                });
+                drawnItems_draw_control_8f88df3251ca3a1c258273612657152d.addLayer(layer);
+            });
+            map_79fd2f4987865535437111e97cf8276a.on('draw:created', function(e) {
+                drawnItems_draw_control_8f88df3251ca3a1c258273612657152d.addLayer(e.layer);
+            });
+
+            
+            document.getElementById('export').onclick = function(e) {
+                var data = drawnItems_draw_control_8f88df3251ca3a1c258273612657152d.toGeoJSON();
+                var convertedData = 'text/json;charset=utf-8,'
+                    + encodeURIComponent(JSON.stringify(data));
+                document.getElementById('export').setAttribute(
+                    'href', 'data:' + convertedData
+                );
+                document.getElementById('export').setAttribute(
+                    'download', "data.geojson"
+                );
+            }
+            
+        
+</script>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Formulario de Prueba</title>
+</head>                        
+
+<body>
+    <form class="form-registro" id="form-registro">
+        <h4>Formulario de Registro</h4>
+        <label class="label-text">Nombre completo</label>
+        <input class="controls" type="text" name="Nombre" id="nombres" placeholder="Ingrese su nombre"/>            
+        <label class="label-text">Domicilio</label>
+        <input class="controls" type="text" name="Domicilio" id="domicilio" placeholder="Ingrese su domicilio"/>
+        <label class="label-text">RFC</label>
+        <input class="controls" type="text" name="RFC" id="rfc" placeholder="Ingrese su RFC"/>
+        <label class="label-text">CURP</label>
+        <input class="controls" type="text" name="CURP" id="curp" placeholder="Ingrese su CURP"/>
+        <label class="label-text">Teléfono</label>
+        <input class="controls" type="tel" name="Teléfono" id="telefono" placeholder="Ingrese su teléfono"/>
+        
+        <input class="enviar" type="submit" value="Enviar"/>
+    </form>
+
+    <!-- BOTÓN Y ZONA PARA PROBAR LA API (GET) -->
+    <div style="max-width: 200px; margin: 0 0 0 100px; color: white;">
+    <button id="btn-api" class="enviar" type="button">
+      Probar API (GET JSON)
+    </button>
+
+    <h5>Resultado de la API:</h5>
+    <pre id="resultado-api" style="white-space: pre-wrap; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;"></pre>
+  </div>
+
+    <script>
+        const form = document.getElementById("form-registro");
+
+        form.addEventListener("submit", async function (e) {
+        e.preventDefault(); // evita que el formulario recargue la página
+
+        // 1) Leer valores de los inputs
+        const nombre    = document.getElementById("nombres").value;
+        const domicilio = document.getElementById("domicilio").value;
+        const rfc       = document.getElementById("rfc").value;
+        const curp      = document.getElementById("curp").value;
+        const telefono  = document.getElementById("telefono").value;
+
+        // 2) Validación muy básica
+        if (!nombre || !domicilio || !rfc || !curp || !telefono) {
+            alert("Favor de llenar todos los campos.");
+            return;
+        }
+
+        // 3) Armar el objeto que mandaremos en el body
+        const datos = {
+            nombre,
+            domicilio,
+            rfc,
+            curp,
+            telefono,
+            nacionalidad: "MX",
+            nombre: "Juan Carlos Bodoque de la Cruz"  // valor fijo
+        };
+
+        try {
+            // PON AQUÍ LA URL REAL DE LA API DE TU COMPAÑERO
+            const url = "http://192.168.0.103:8000/registro";
+
+            const respuesta = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(datos),
+            });
+
+            if (!respuesta.ok) {
+            throw new Error("Error HTTP: " + respuesta.status);
+            }
+
+            const data = await respuesta.json(); // lo que el servidor te regresa y es un objeto JSON
+
+
+            if (data.ok) {
+            console.log("Respuesta de la API:", data);
+            alert(data.mensaje); // muestra el mensaje que creó tu API
+            } else {
+            throw new Error("La API respondió ok = false");
+            }
+
+            // Aquí decides qué hacer con la respuesta:
+            console.log("Respuesta de la API:", data);
+            alert("Datos enviados correctamente.");
+
+        } catch (error) {
+            console.error(error);
+            alert("Error al enviar datos: " + error.message);
+        }
+        });
+
+        const btnApi = document.getElementById("btn-api");
+        const resultadoApi = document.getElementById("resultado-api");
+
+        btnApi.addEventListener("click", async function () {
+        // API PÚBLICA DE PRUEBA (no necesitas configurar nada)
+            const url = "https://jsonplaceholder.typicode.com/users/1";
+
+            try {
+                const resp = await fetch(url);   // GET por defecto
+                if (!resp.ok) {
+                throw new Error("Error HTTP: " + resp.status);
+                }
+
+                const data = await resp.json();  // aquí tienes el JSON convertido a objeto JS
+
+
+                resultadoApi.textContent = "Nombre: " + data.name + "\nEmail: " + data.email + "\nTeléfono: " + data.phone;//JSON.stringify(data, null, 2);
+
+            
+            } catch (error) {
+            console.error(error);
+            resultadoApi.textContent = "Error al pedir datos a la API: " + error.message;
+            }
+        });
+    </script>
+</body>
+
+</html>
